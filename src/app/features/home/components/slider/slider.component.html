@@ -1,13 +1,13 @@
-<section>
+<section class="relative group">
   <swiper-container
+    #swiperContainer
     class="mySwiper main-slider"
-    navigation="true"
     pagination="true"
     loop="true"
     pagination-clickable="true"
   >
     <swiper-slide>
-      <div class="h-[460px] flex items-center justify-start item pb-6 px-6 md:px-20 text-left">
+      <div class="h-[460px] flex items-center justify-start item slide-1 pb-6 px-6 md:px-20 text-left">
         <div class="w-full max-w-2xl text-white space-y-4">
           <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">{{ 'HOME.SLIDER.SLIDE1_TITLE' | translate }}</h2>
           <p class="max-w-xl text-lg text-white/90">
@@ -31,7 +31,7 @@
       </div>
     </swiper-slide>
     <swiper-slide>
-      <div class="h-[460px] flex items-center justify-start item pb-6 px-6 md:px-20 text-left">
+      <div class="h-[460px] flex items-center justify-start item slide-2 pb-6 px-6 md:px-20 text-left">
         <div class="w-full max-w-2xl text-white space-y-4">
           <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">{{ 'HOME.SLIDER.SLIDE2_TITLE' | translate }}</h2>
           <p class="max-w-xl text-lg text-white/90">
@@ -54,7 +54,7 @@
       </div>
     </swiper-slide>
     <swiper-slide>
-      <div class="h-[460px] flex items-center justify-start item pb-6 px-6 md:px-20 text-left">
+      <div class="h-[460px] flex items-center justify-start item slide-3 pb-6 px-6 md:px-20 text-left">
         <div class="w-full max-w-2xl text-white space-y-4">
           <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">{{ 'HOME.SLIDER.SLIDE3_TITLE' | translate }}</h2>
           <p class="max-w-xl text-lg text-white/90">
@@ -77,5 +77,26 @@
       </div>
     </swiper-slide>
   </swiper-container>
+
+  <!-- Navigation Arrows -->
+  <button
+    (click)="prevSlide()"
+    class="absolute left-6 top-1/2 -translate-y-1/2 z-20 hidden lg:flex items-center justify-center w-12 h-12 rounded-full bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/30 transition-all duration-300 cursor-pointer shadow-lg hover:scale-110 active:scale-95 group/btn"
+    aria-label="Previous slide"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 group-hover/btn:-translate-x-0.5 transition-transform">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+    </svg>
+  </button>
+
+  <button
+    (click)="nextSlide()"
+    class="absolute right-6 top-1/2 -translate-y-1/2 z-20 hidden lg:flex items-center justify-center w-12 h-12 rounded-full bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/30 transition-all duration-300 cursor-pointer shadow-lg hover:scale-110 active:scale-95 group/btn"
+    aria-label="Next slide"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 group-hover/btn:translate-x-0.5 transition-transform">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+    </svg>
+  </button>
 
 </section>

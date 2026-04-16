@@ -128,18 +128,26 @@ export class SearchComponent implements OnInit {
 
   fetchProducts(): void {
     this.loading.set(true);
-    let query = `limit=12&sort=${this.currentSort() === 'relevance' ? '' : this.currentSort()}`;
+    let query = `limit=12`;
+    
+    if (this.currentSort() !== 'relevance') {
+      query += `&sort=${this.currentSort()}`;
+    }
     
     if (this.searchQuery() && this.searchQuery().length >= 3) {
       query += `&keyword=${this.searchQuery()}`;
     }
     
     if (this.selectedCategories().length > 0) {
-      query += `&category[in]=${this.selectedCategories().join(',')}`;
+      this.selectedCategories().forEach(id => {
+        query += `&category[in]=${id}`;
+      });
     }
     
     if (this.selectedBrands().length > 0) {
-      query += `&brand[in]=${this.selectedBrands().join(',')}`;
+      this.selectedBrands().forEach(id => {
+        query += `&brand[in]=${id}`;
+      });
     }
     
     if (this.minPrice() !== null) {

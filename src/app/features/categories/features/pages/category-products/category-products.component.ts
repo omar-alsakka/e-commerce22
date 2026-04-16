@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FlowbiteService } from '../../../../../core/services/flowbite.service';
 import { initFlowbite } from 'flowbite';
 import { CategoriesService } from '../../../../../core/services/categories.service';
+import { ProductsService } from '../../../../../core/services/products.service';
 import { CartService } from '../../../../../core/services/cart.service';
 import { WishlistService } from '../../../../../core/services/wishlist.service';
 import { ToastrService } from 'ngx-toastr';
@@ -20,6 +21,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 export class CategoryProductsComponent implements OnInit {
   private readonly _activatedRoute = inject(ActivatedRoute);
   private readonly _categoriesService = inject(CategoriesService);
+  private readonly _productsService = inject(ProductsService);
   private readonly _cartService = inject(CartService);
   private readonly _wishlistService = inject(WishlistService);
   private readonly _toastrService = inject(ToastrService);
@@ -48,12 +50,14 @@ export class CategoryProductsComponent implements OnInit {
   }
 
   loadCategoryProducts(id: string, sort: string = ''): void {
-    this._categoriesService.getSpecificSubCategory(id, sort).subscribe({
+    const query = sort ? `category[in]=${id}&sort=${sort}` : `category[in]=${id}`;
+    this._productsService.getAllProducts(1, query).subscribe({
       next: (res: any) => {
         this.productList.set(res.data || []);
+        console.log(res);
       },
       error: (err) => {
-        
+        console.log(err);
         this.productList.set([]);
       },
     });
@@ -72,12 +76,14 @@ export class CategoryProductsComponent implements OnInit {
       next: (res: any) => {
         if (res.data) {
           this.categoryName.set(res.data.name);
+          console.log(res);
         }
       },
       error: (err) => {
-        
+        console.log(err);
+
         this.categoryName.set('Products');
-      }
+      },
     });
   }
 

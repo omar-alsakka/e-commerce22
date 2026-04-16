@@ -1,1 +1,45 @@
+.item {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  display: flex !important;
+  align-items: center;
+}
 
+/* Add a dark overlay to make text more readable */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 100%);
+  z-index: 1;
+}
+
+/* Ensure content is above the overlay */
+.item > div {
+  position: relative;
+  z-index: 2;
+}
+
+.slide-1 {
+  background-image: url('../../../../../../public/assets/slider-1.png');
+}
+
+.slide-2 {
+  background-image: url('../../../../../../public/assets/slider-2.png');
+}
+
+.slide-3 {
+  background-image: url('../../../../../../public/assets/slider-3.png');
+}
+
+/* Fallback background colors in case images fail to load */
+.slide-1 { background-color: #10b981; }
+.slide-2 { background-color: #059669; }
+.slide-3 { background-color: #047857; }
+
+:host {
+  display: block;
+}
